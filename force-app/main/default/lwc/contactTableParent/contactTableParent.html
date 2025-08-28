@@ -1,0 +1,25 @@
+<template>
+    <lightning-card title="Parent">
+        <c-contact-fetcher-child onclick={handleChildClick}></c-contact-fetcher-child>
+        <template if:true={hasContacts}>
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-m-top_medium">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={contacts} for:item="con">
+                        <tr key={con.Id}>
+                            <td>{con.Name}</td>
+                            <td>{con.Email}</td>
+                            <td>{con.Phone}</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </template>
+    </lightning-card>
+</template>
